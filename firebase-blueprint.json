@@ -1,0 +1,287 @@
+{
+  "entities": {
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Scheduled veterinary clinic appointment with explicit LGPD consent and server-enforced slot locks.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Sanitized tutor full name",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "whatsapp": {
+          "type": "string",
+          "description": "Normalized Brazilian WhatsApp digits with country code 55",
+          "minLength": 12,
+          "maxLength": 13,
+          "pattern": "^55[1-9]{2}9?[0-9]{8}$"
+        },
+        "service": {
+          "type": "string",
+          "description": "Requested clinic service",
+          "enum": ["Cirurgias", "Banho", "Tosa", "Loja"]
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "description": "Service duration in minutes (multiples of 30)"
+        },
+        "date": {
+          "type": "string",
+          "description": "Appointment date in YYYY-MM-DD format",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "time": {
+          "type": "string",
+          "description": "Start time in HH:MM 24h format (07:00 to 16:30)",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^(0[7-9]|1[0-6]):(00|30)$"
+        },
+        "slotIds": {
+          "type": "array",
+          "description": "Bounded list of occupied 30-minute slot IDs reserved atomically with this appointment"
+        },
+        "source": {
+          "type": "string",
+          "description": "Page origin where the appointment was submitted",
+          "enum": ["formulario-agendamento", "servico-card", "hero-agendar"]
+        },
+        "status": {
+          "type": "string",
+          "description": "Appointment workflow state",
+          "enum": ["pendente", "confirmado", "concluido", "cancelado"]
+        },
+        "lgpdConsent": {
+          "type": "boolean",
+          "description": "Explicit user consent under LGPD"
+        },
+        "lgpdConsentVersion": {
+          "type": "string",
+          "description": "Privacy policy consent version identifier",
+          "minLength": 3,
+          "maxLength": 24
+        },
+        "lgpdPurpose": {
+          "type": "string",
+          "description": "Declared data processing purpose accepted by user",
+          "minLength": 10,
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last admin update"
+        }
+      },
+      "required": [
+        "name",
+        "whatsapp",
+        "service",
+        "durationMinutes",
+        "date",
+        "time",
+        "slotIds",
+        "source",
+        "status",
+        "lgpdConsent",
+        "lgpdConsentVersion",
+        "lgpdPurpose",
+        "createdAt"
+      ]
+    },
+    "OccupiedSlot": {
+      "title": "OccupiedSlot",
+      "description": "Zero-PII 30-minute schedule lock preventing double-booking across concurrent clients.",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "description": "Slot date YYYY-MM-DD",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "time": {
+          "type": "string",
+          "description": "Slot start time HH:MM",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^(0[7-9]|1[0-6]):(00|30)$"
+        },
+        "appointmentId": {
+          "type": "string",
+          "description": "Referenced appointment ID",
+          "minLength": 6,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "service": {
+          "type": "string",
+          "description": "Service occupying this block",
+          "enum": ["Cirurgias", "Banho", "Tosa", "Loja"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of lock creation"
+        }
+      },
+      "required": ["date", "time", "appointmentId", "service", "createdAt"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Contact lead captured via pop-up or WhatsApp entry point with explicit LGPD consent.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Sanitized lead name",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "whatsapp": {
+          "type": "string",
+          "description": "Normalized Brazilian WhatsApp digits with country code 55",
+          "minLength": 12,
+          "maxLength": 13,
+          "pattern": "^55[1-9]{2}9?[0-9]{8}$"
+        },
+        "serviceInterest": {
+          "type": "string",
+          "description": "Service of interest",
+          "enum": ["Geral", "Cirurgias", "Banho", "Tosa", "Loja"]
+        },
+        "source": {
+          "type": "string",
+          "description": "Page origin where the lead was captured",
+          "enum": ["popup-contato", "whatsapp-flutuante", "hero-cta", "loja-card"]
+        },
+        "status": {
+          "type": "string",
+          "description": "Lead follow-up state",
+          "enum": ["novo", "em_atendimento", "convertido", "arquivado"]
+        },
+        "lgpdConsent": {
+          "type": "boolean",
+          "description": "Explicit user consent under LGPD"
+        },
+        "lgpdConsentVersion": {
+          "type": "string",
+          "description": "Privacy policy consent version identifier",
+          "minLength": 3,
+          "maxLength": 24
+        },
+        "lgpdPurpose": {
+          "type": "string",
+          "description": "Declared data processing purpose accepted by user",
+          "minLength": 10,
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last admin update"
+        }
+      },
+      "required": [
+        "name",
+        "whatsapp",
+        "serviceInterest",
+        "source",
+        "status",
+        "lgpdConsent",
+        "lgpdConsentVersion",
+        "lgpdPurpose",
+        "createdAt"
+      ]
+    },
+    "ClinicSettings": {
+      "title": "ClinicSettings",
+      "description": "Editable service durations in minutes for appointment slot calculation.",
+      "type": "object",
+      "properties": {
+        "Cirurgias": {
+          "type": "integer",
+          "description": "Surgery duration in minutes (30-240)"
+        },
+        "Banho": {
+          "type": "integer",
+          "description": "Bath duration in minutes (30-240)"
+        },
+        "Tosa": {
+          "type": "integer",
+          "description": "Grooming duration in minutes (30-240)"
+        },
+        "Loja": {
+          "type": "integer",
+          "description": "Store visit duration in minutes (30-240)"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of update"
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "Admin UID who updated durations",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": ["Cirurgias", "Banho", "Tosa", "Loja", "updatedAt", "updatedBy"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized clinic staff record for protected dashboard access.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Private clinic appointments containing tutor PII; public create with atomic slot lock, admin-only read/update/delete."
+    },
+    "/occupied_slots/{slotId}": {
+      "schema": { "$ref": "#/entities/OccupiedSlot" },
+      "description": "Zero-PII 30-minute time slot locks preventing double-booking; bounded public availability lookup, atomic create with appointment, admin-only delete."
+    },
+    "/leads/{leadId}": {
+      "schema": { "$ref": "#/entities/Lead" },
+      "description": "Private contact leads containing tutor PII; public create with LGPD consent, admin-only read/update/delete."
+    },
+    "/clinic_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/ClinicSettings" },
+      "description": "Operational duration settings (document ID 'durations'); public get, admin-only write."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role registry; self-read only, no client writes."
+    }
+  }
+}

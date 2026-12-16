@@ -1,0 +1,6 @@
+{
+  "name": "Clínica Vet do Vale",
+  "description": "Clínica veterinária no Vale do Capão (Bahia): cirurgias, banho, tosa e loja com agendamento online, validação de horários e atendimento pelo WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

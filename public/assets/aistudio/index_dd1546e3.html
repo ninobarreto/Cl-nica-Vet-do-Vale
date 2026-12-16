@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clínica Vet do Vale — Clínica veterinária no Vale do Capão</title>
+<meta name="description" content="Cirurgias, banho, tosa e loja no Vale do Capão. Segunda a sexta das 7h às 17h, sábado das 7h às 15h. Agende pelo WhatsApp.">
+<style>
+:root{--mata:#1d2b1f;--creme:#f6f1e7;--dourado:#c9a45c;--verde:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--creme);color:#22271f;line-height:1.65}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;background:linear-gradient(to bottom,rgba(10,16,11,.72),transparent);color:#fff}
+nav .links{display:flex;gap:22px;font-family:Arial,sans-serif;font-size:.86rem}nav a{color:#fff;text-decoration:none}
+@media(max-width:760px){nav .links{display:none}}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--mata)}
+.hero video{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,14,9,.82),rgba(8,14,9,.12) 58%)}
+.hero-inner{position:relative;z-index:1;width:100%;max-width:1120px;margin:0 auto;padding:64px 24px;color:#fff}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-family:Arial,sans-serif;font-size:.76rem;color:var(--dourado)}
+h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:400;line-height:1.05;max-width:12ch;margin:18px 0}h1 em,h2 em{color:var(--dourado)}
+.sub{font-size:1.15rem;max-width:36rem;margin-bottom:30px}
+.btn{display:inline-block;background:var(--verde);color:#062b16;font-family:Arial,sans-serif;font-weight:700;padding:15px 30px;border-radius:999px;text-decoration:none;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7);margin-left:10px}
+.faixa{background:var(--mata);color:var(--creme);text-align:center;padding:16px 24px;font-family:Arial,sans-serif;font-size:.92rem}
+section{padding:96px 0}h2{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:400;line-height:1.12;margin:14px 0 22px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.quatro{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+@media(max-width:900px){.duas,.tres{grid-template-columns:1fr}.quatro{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.quatro{grid-template-columns:1fr}section{padding:64px 0}}
+img.full{width:100%;height:100%;min-height:320px;object-fit:cover;display:block}
+.banda{position:relative;min-height:62vh;display:flex;align-items:center;overflow:hidden;color:#fff}
+.banda img{position:absolute;inset:-14% 0;width:100%;height:128%;object-fit:cover}
+.banda::after{content:"";position:absolute;inset:0;background:rgba(10,18,11,.45)}
+.banda .wrap{position:relative;z-index:1;width:100%}
+.servico{background:#fff;border:1px solid #e3dccb;padding:30px 26px}
+.servico .num{color:var(--dourado);letter-spacing:.2em}.servico h3{font-size:1.5rem;font-weight:400;margin:10px 0}
+.servico ul{list-style:none;font-family:Arial,sans-serif;font-size:.92rem;margin:14px 0 20px}
+.servico li{padding:5px 0 5px 22px;position:relative}.servico li::before{content:"✓";position:absolute;left:0;color:#8a6d2f}
+.servico a{color:#8a6d2f;font-family:Arial,sans-serif;font-weight:700;text-decoration:none}
+.carrossel img{width:100%;height:min(68vh,560px);object-fit:cover;display:none}.carrossel img.ativa{display:block}
+.setas{display:flex;gap:10px;justify-content:center;margin-top:16px}
+.setas button{width:46px;height:46px;border-radius:50%;border:1px solid #b7ab8d;background:transparent;cursor:pointer}
+.miniaturas{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.miniaturas img{width:76px;height:52px;object-fit:cover;opacity:.55;cursor:pointer}
+.miniaturas img.ativa{opacity:1;outline:2px solid var(--dourado)}
+.passo .num{font-size:2.6rem;color:var(--dourado)}
+label{display:block;font-family:Arial,sans-serif;font-size:.9rem;margin:16px 0 6px}
+input,select{width:100%;padding:13px;border:1px solid #c9c0a8;background:#fff;font-size:1rem}
+details{background:#fff;border:1px solid #e3dccb;padding:18px 22px;margin-bottom:12px}summary{cursor:pointer;font-size:1.08rem}
+footer{background:var(--mata);color:var(--creme);padding:72px 0 120px}footer a{color:var(--dourado)}
+.zap{position:fixed;right:18px;bottom:18px;z-index:20;background:var(--verde);color:#062b16;font-family:Arial,sans-serif;font-weight:700;padding:14px 22px;border-radius:999px;text-decoration:none}
+dialog{border:0;padding:0;max-width:min(92vw,440px);margin:auto;background:#fff;overflow:hidden}
+dialog::backdrop{background:rgba(8,14,9,.68)}
+dialog .topo{position:relative;height:190px}dialog .topo img{width:100%;height:100%;object-fit:cover}
+dialog .topo h2{position:absolute;left:24px;bottom:14px;color:#fff;margin:0;font-size:1.7rem;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+dialog .corpo{padding:24px}
+.fechar{position:absolute;top:10px;right:14px;z-index:2;background:rgba(0,0,0,.35);color:#fff;border:0;width:36px;height:36px;border-radius:50%;cursor:pointer}
+</style>
+</head>
+<body>
+<nav><span>Clínica Vet do Vale</span><span class="links">
+<a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#galeria">Galeria</a><a href="#agendar">Agendar</a><a href="#contato">Contato</a>
+</span></nav>
+
+<header class="hero">
+<video id="hero-video" src="hero.mp4" autoplay muted loop playsinline poster="imagens/capa.webp"></video>
+<div class="hero-inner">
+<p class="eyebrow">Vale do Capão · Bahia</p>
+<h1>Seu melhor amigo merece cuidado de <em>verdade.</em></h1>
+<p class="sub">Cirurgias, banho, tosa e loja, com carinho e perto de você no Vale do Capão.</p>
+<a class="btn" href="https://wa.me/5571992129125?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Vet%20do%20Vale%20e%20quero%20mais%20informa%C3%A7%C3%B5es%20para%20o%20meu%20pet.">Falar no WhatsApp</a>
+<a class="btn alt" href="#agendar">Agendar horário</a>
+</div></header>
+
+<div class="faixa">Segunda a sexta das 7h às 17h · Sábado das 7h às 15h · WhatsApp 71 9 9212-9125</div>
+
+<section id="sobre"><div class="wrap duas">
+<div><p class="eyebrow">Nossa essência</p><h2>Cuidado que nasce <em>do lugar.</em></h2>
+<p>No Vale do Capão, o pet faz parte da paisagem: corre na praça, volta com a bolinha na boca e entrega na mão de quem ama. A Clínica Vet do Vale existe para cuidar desse vínculo — com estrutura, calma e tudo explicado.</p>
+<!-- [confirmar] história e equipe da clínica --></div>
+<img class="full" src="imagens/hero.webp" alt="Moça e labrador na praça com vista do Vale do Capão">
+</div></section>
+
+<div class="banda"><img class="parallax" src="imagens/beneficios.webp" alt="Labrador saudável correndo de volta com a bolinha">
+<div class="wrap"><p class="eyebrow">Por que chamar a gente</p><h2>Sem fila, sem estresse, <em>sem sair do vale.</em></h2></div></div>
+
+<section><div class="wrap duas">
+<div><h2>O problema</h2><p>Pet precisando de cuidado e o tutor sem saber por onde começar: deslocamento, espera, dúvida sobre horário e serviço.</p></div>
+<div><h2>Com a Vet do Vale</h2><p>Você chama no WhatsApp, conta o que seu pet precisa, agenda o horário e chega com tudo combinado. Cirurgia, banho, tosa e loja no mesmo lugar.</p></div>
+</div></section>
+
+<section id="servicos" style="background:#efe8d8"><div class="wrap">
+<p class="eyebrow">O que fazemos</p><h2>Serviços</h2>
+<div class="quatro">
+<article class="servico"><p class="num">01</p><h3>Cirurgias</h3><ul><li>Acompanhamento antes e depois</li><li>Tudo explicado para o tutor</li><li>Agendamento pelo WhatsApp</li></ul><a href="#agendar">Agendar cirurgia →</a></article>
+<article class="servico"><p class="num">02</p><h3>Banho</h3><ul><li>Pet limpo e tranquilo</li><li>Horário marcado, sem espera</li><li>Seg–sex 7h–17h · Sáb 7h–15h</li></ul><a href="#agendar">Agendar banho →</a></article>
+<article class="servico"><p class="num">03</p><h3>Tosa</h3><ul><li>Acabamento com calma</li><li>Horário marcado, sem espera</li><li>Seg–sex 7h–17h · Sáb 7h–15h</li></ul><a href="#agendar">Agendar tosa →</a></article>
+<article class="servico"><p class="num">04</p><h3>Loja</h3><ul><li>O que seu pet precisa</li><li>No mesmo lugar do atendimento</li><li>Pergunte pelo WhatsApp</li></ul><a href="https://wa.me/5571992129125">Perguntar na loja →</a></article>
+</div></div></section>
+
+<section id="galeria"><div class="wrap">
+<p class="eyebrow">Galeria</p><h2>Por dentro <em>do vale.</em></h2>
+<div class="carrossel" id="carrossel">
+<img class="ativa" src="imagens/capa.webp" alt="Labrador com a bolinha na praça">
+<img src="imagens/hero.webp" alt="Moça e labrador com vista do Vale do Capão">
+<img src="imagens/beneficios.webp" alt="Labrador saudável correndo de volta">
+<img src="imagens/detalhe.webp" alt="Entrega da bolinha na mão">
+</div>
+<div class="setas"><button id="anterior" aria-label="Foto anterior">←</button><button id="proxima" aria-label="Próxima foto">→</button></div>
+<div class="miniaturas" id="miniaturas">
+<img class="ativa" src="imagens/capa.webp" alt=""><img src="imagens/hero.webp" alt="">
+<img src="imagens/beneficios.webp" alt=""><img src="imagens/detalhe.webp" alt="">
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<p class="eyebrow">Como funciona</p><h2>Três passos, <em>sem complicação.</em></h2>
+<div class="tres">
+<div class="passo"><p class="num">01</p><h3>Chama no WhatsApp</h3><p>Conta o que seu pet precisa.</p></div>
+<div class="passo"><p class="num">02</p><h3>A gente confirma</h3><p>Horário e preparo para a visita.</p></div>
+<div class="passo"><p class="num">03</p><h3>Você traz seu pet</h3><p>E volta pra casa com tudo explicado.</p></div>
+</div></div></section>
+
+<section id="agendar" style="background:#efe8d8"><div class="wrap duas">
+<div><p class="eyebrow">Agendamento</p><h2>Agende seu <em>horário.</em></h2>
+<p>Segunda a sexta das 7h às 17h.<br>Sábado das 7h às 15h.</p></div>
+<!-- TODO refinamento: gravar agendamento no banco, recusar horário ocupado, validar no servidor (sábado fecha às 15h). -->
+<form id="form-agendar">
+<label for="nome">Seu nome</label><input id="nome" required autocomplete="name">
+<label for="servico">Serviço</label><select id="servico"><option>Cirurgias</option><option>Banho</option><option>Tosa</option><option>Loja</option></select>
+<label for="data">Dia</label><input id="data" type="date" required>
+<label for="hora">Horário</label><input id="hora" type="time" min="07:00" max="17:00" required>
+<p style="margin-top:22px"><button class="btn" type="submit">Confirmar pelo WhatsApp</button></p>
+</form></div></section>
+
+<section><div class="wrap">
+<p class="eyebrow">Perguntas frequentes</p><h2>Antes de <em>vir.</em></h2>
+<div class="duas" style="align-items:start">
+<div>
+<details><summary>Quais são os horários de atendimento?</summary><p>Segunda a sexta das 7h às 17h e sábado das 7h às 15h.</p></details>
+<details><summary>Quais serviços vocês oferecem?</summary><p>Cirurgias, banho, tosa e loja.</p></details>
+</div>
+<div><details><summary>Como faço para agendar ou tirar uma dúvida?</summary><p>Chama no WhatsApp 71 9 9212-9125 que a gente te responde com os próximos passos.</p></details>
+<!-- [confirmar] endereço completo e formas de pagamento --></div>
+</div></div></section>
+
+<footer id="contato"><div class="wrap"><div class="tres">
+<div><h3>Clínica Vet do Vale</h3><p>Vale do Capão, Bahia</p></div>
+<div><h3>Horários</h3><p>Segunda a sexta · 7h às 17h<br>Sábado · 7h às 15h</p></div>
+<div><h3>Contato</h3><p><a href="https://wa.me/5571992129125">WhatsApp 71 9 9212-9125</a></p></div>
+</div></div></footer>
+
+<a class="zap" href="https://wa.me/5571992129125?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Vet%20do%20Vale.">WhatsApp</a>
+
+<dialog id="popup">
+<button class="fechar" id="fechar" aria-label="Fechar">×</button>
+<div class="topo"><img src="imagens/capa.webp" alt=""><h2>Quer agendar ou tirar uma dúvida?</h2></div>
+<div class="corpo"><p>Deixa seu nome e WhatsApp que a gente chama você. Segunda a sexta das 7h às 17h, sábado das 7h às 15h.</p>
+<!-- TODO refinamento: gravar lead no banco com consentimento LGPD. -->
+<form id="form-lead">
+<label for="lead-nome">Nome</label><input id="lead-nome" required autocomplete="name">
+<label for="lead-zap">WhatsApp</label><input id="lead-zap" required inputmode="tel" autocomplete="tel">
+<p style="margin-top:20px"><button class="btn" type="submit">Quero falar no WhatsApp</button></p>
+</form></div></dialog>
+
+<script>
+const ZAP='5571992129125';
+const camadas=[document.getElementById('hero-video'),...document.querySelectorAll('.parallax')];
+addEventListener('scroll',()=>{camadas.forEach(el=>{const r=el.parentElement.getBoundingClientRect();
+el.style.transform=`translateY(${(r.top+r.height/2-innerHeight/2)*-.08}px)`;});},{passive:true});
+const fotos=[...document.querySelectorAll('#carrossel img')];
+const minis=[...document.querySelectorAll('#miniaturas img')];let atual=0;
+function mostrar(i){atual=(i+fotos.length)%fotos.length;
+fotos.forEach((f,j)=>f.classList.toggle('ativa',j===atual));
+minis.forEach((m,j)=>m.classList.toggle('ativa',j===atual));}
+document.getElementById('proxima').onclick=()=>mostrar(atual+1);
+document.getElementById('anterior').onclick=()=>mostrar(atual-1);
+minis.forEach((m,j)=>m.onclick=()=>mostrar(j));
+document.getElementById('form-agendar').addEventListener('submit',e=>{e.preventDefault();
+const msg=`Olá! Sou ${nome.value.trim()}. Quero agendar ${servico.value} na Clínica Vet do Vale no dia ${data.value} às ${hora.value}.`;
+location.href=`https://wa.me/${ZAP}?text=${encodeURIComponent(msg)}`;});
+const popup=document.getElementById('popup');
+setTimeout(()=>{if(!popup.open)popup.showModal();},18000);
+document.getElementById('fechar').onclick=()=>popup.close();
+document.getElementById('form-lead').addEventListener('submit',e=>{e.preventDefault();
+const msg=`Olá! Sou ${document.getElementById('lead-nome').value.trim()}. Vim pela página da Clínica Vet do Vale e quero mais informações para o meu pet.`;
+location.href=`https://wa.me/${ZAP}?text=${encodeURIComponent(msg)}`;});
+</script>
+</body>
+</html>
