@@ -20,8 +20,18 @@
         },
         "service": {
           "type": "string",
-          "description": "Requested clinic service",
-          "enum": ["Cirurgias", "Banho", "Tosa", "Loja"]
+          "description": "Requested clinic specialty or procedure",
+          "enum": [
+            "Cardiologista",
+            "Dermatologista",
+            "Ortopedista",
+            "Oftalmologista",
+            "Castração",
+            "Cirurgias",
+            "Banho",
+            "Tosa",
+            "Loja"
+          ]
         },
         "durationMinutes": {
           "type": "integer",
@@ -127,7 +137,17 @@
         "service": {
           "type": "string",
           "description": "Service occupying this block",
-          "enum": ["Cirurgias", "Banho", "Tosa", "Loja"]
+          "enum": [
+            "Cardiologista",
+            "Dermatologista",
+            "Ortopedista",
+            "Oftalmologista",
+            "Castração",
+            "Cirurgias",
+            "Banho",
+            "Tosa",
+            "Loja"
+          ]
         },
         "createdAt": {
           "type": "string",
@@ -157,8 +177,19 @@
         },
         "serviceInterest": {
           "type": "string",
-          "description": "Service of interest",
-          "enum": ["Geral", "Cirurgias", "Banho", "Tosa", "Loja"]
+          "description": "Specialty or procedure of interest",
+          "enum": [
+            "Geral",
+            "Cardiologista",
+            "Dermatologista",
+            "Ortopedista",
+            "Oftalmologista",
+            "Castração",
+            "Cirurgias",
+            "Banho",
+            "Tosa",
+            "Loja"
+          ]
         },
         "source": {
           "type": "string",
@@ -211,24 +242,28 @@
     },
     "ClinicSettings": {
       "title": "ClinicSettings",
-      "description": "Editable service durations in minutes for appointment slot calculation.",
+      "description": "Editable specialty durations in minutes for appointment slot calculation.",
       "type": "object",
       "properties": {
-        "Cirurgias": {
+        "Cardiologista": {
           "type": "integer",
-          "description": "Surgery duration in minutes (30-240)"
+          "description": "Cardiology duration in minutes (30-240)"
         },
-        "Banho": {
+        "Dermatologista": {
           "type": "integer",
-          "description": "Bath duration in minutes (30-240)"
+          "description": "Dermatology duration in minutes (30-240)"
         },
-        "Tosa": {
+        "Ortopedista": {
           "type": "integer",
-          "description": "Grooming duration in minutes (30-240)"
+          "description": "Orthopedics duration in minutes (30-240)"
         },
-        "Loja": {
+        "Oftalmologista": {
           "type": "integer",
-          "description": "Store visit duration in minutes (30-240)"
+          "description": "Ophthalmology duration in minutes (30-240)"
+        },
+        "Castracao": {
+          "type": "integer",
+          "description": "Neutering/spaying duration in minutes (30-240)"
         },
         "updatedAt": {
           "type": "string",
@@ -242,7 +277,15 @@
           "maxLength": 128
         }
       },
-      "required": ["Cirurgias", "Banho", "Tosa", "Loja", "updatedAt", "updatedBy"]
+      "required": [
+        "Cardiologista",
+        "Dermatologista",
+        "Ortopedista",
+        "Oftalmologista",
+        "Castracao",
+        "updatedAt",
+        "updatedBy"
+      ]
     },
     "AdminUser": {
       "title": "AdminUser",

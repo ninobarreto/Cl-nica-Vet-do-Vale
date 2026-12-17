@@ -43,7 +43,10 @@ service cloud.firestore {
     }
 
     function isValidService(svc) {
-      return svc is string && svc in ['Cirurgias', 'Banho', 'Tosa', 'Loja'];
+      return svc is string && svc in [
+        'Cardiologista', 'Dermatologista', 'Ortopedista', 'Oftalmologista', 'Castração',
+        'Cirurgias', 'Banho', 'Tosa', 'Loja'
+      ];
     }
 
     function isValidWhatsapp(phone) {
@@ -125,7 +128,10 @@ service cloud.firestore {
         ]) &&
         data.name is string && data.name.size() >= 2 && data.name.size() <= 100 &&
         isValidWhatsapp(data.whatsapp) &&
-        data.serviceInterest is string && data.serviceInterest in ['Geral', 'Cirurgias', 'Banho', 'Tosa', 'Loja'] &&
+        data.serviceInterest is string && data.serviceInterest in [
+          'Geral', 'Cardiologista', 'Dermatologista', 'Ortopedista', 'Oftalmologista', 'Castração',
+          'Cirurgias', 'Banho', 'Tosa', 'Loja'
+        ] &&
         data.source is string && data.source in ['popup-contato', 'whatsapp-flutuante', 'hero-cta', 'loja-card'] &&
         data.status is string && data.status in ['novo', 'em_atendimento', 'convertido', 'arquivado'] &&
         data.lgpdConsent is bool && data.lgpdConsent == true &&
@@ -135,12 +141,19 @@ service cloud.firestore {
     }
 
     function isValidClinicSettings(data) {
-      return data.keys().hasAll(['Cirurgias', 'Banho', 'Tosa', 'Loja', 'updatedAt', 'updatedBy']) &&
-        data.keys().hasOnly(['Cirurgias', 'Banho', 'Tosa', 'Loja', 'updatedAt', 'updatedBy']) &&
-        isValidDuration(data.Cirurgias) &&
-        isValidDuration(data.Banho) &&
-        isValidDuration(data.Tosa) &&
-        isValidDuration(data.Loja) &&
+      return data.keys().hasAll([
+          'Cardiologista', 'Dermatologista', 'Ortopedista', 'Oftalmologista', 'Castracao',
+          'updatedAt', 'updatedBy'
+        ]) &&
+        data.keys().hasOnly([
+          'Cardiologista', 'Dermatologista', 'Ortopedista', 'Oftalmologista', 'Castracao',
+          'updatedAt', 'updatedBy'
+        ]) &&
+        isValidDuration(data.Cardiologista) &&
+        isValidDuration(data.Dermatologista) &&
+        isValidDuration(data.Ortopedista) &&
+        isValidDuration(data.Oftalmologista) &&
+        isValidDuration(data.Castracao) &&
         data.updatedAt is timestamp &&
         data.updatedAt == request.time &&
         data.updatedBy is string && data.updatedBy == request.auth.uid;

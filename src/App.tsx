@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   ChevronDown,
+  Instagram,
   Lock,
   Menu,
   MessageCircle,
@@ -14,9 +15,12 @@ import { BookingSection } from './components/BookingSection';
 import { GalleryCarousel } from './components/GalleryCarousel';
 import { LeadPopup } from './components/LeadPopup';
 import { PrivacyPolicyModal } from './components/PrivacyPolicyModal';
+import { ShopCarousel } from './components/ShopCarousel';
 import { fetchServiceDurations } from './lib/firebase';
 import {
   buildWhatsappUrl,
+  CLINIC_INSTAGRAM_HANDLE,
+  CLINIC_INSTAGRAM_URL,
   CLINIC_WHATSAPP_DISPLAY,
   DEFAULT_SERVICE_DURATIONS,
   type AppointmentSource,
@@ -28,59 +32,54 @@ const HERO_VIDEO_SRC = '/assets/aistudio/hero_2759dcdf.mp4';
 const WHATSAPP_MAIN_URL = buildWhatsappUrl(
   'Olá! Vim pela página da Clínica Vet do Vale e quero mais informações para o meu pet.'
 );
-const WHATSAPP_LOJA_URL = buildWhatsappUrl(
-  'Olá! Vim pela página da Clínica Vet do Vale e gostaria de informações sobre a loja.'
-);
 
 interface ServiceCardSpec {
   num: string;
   name: ServiceName;
   bullets: readonly string[];
   actionLabel: string;
-  externalUrl?: string;
 }
 
 const SERVICE_CARDS: readonly ServiceCardSpec[] = [
   {
     num: '01',
-    name: 'Cirurgias',
+    name: 'Cardiologista',
     bullets: [
-      'Acompanhamento antes e depois',
+      'Atendimento com agendamento prévio',
+      'Avaliação cardiológica e acompanhamento',
       'Tudo explicado com clareza para o tutor',
-      'Horário reservado com calma e confirmação pelo WhatsApp',
     ],
-    actionLabel: 'Agendar cirurgia',
+    actionLabel: 'Agendar cardiologista',
   },
   {
     num: '02',
-    name: 'Banho',
+    name: 'Dermatologista',
     bullets: [
-      'Pet limpo, cheiroso e tranquilo',
+      'Atendimento com agendamento prévio',
+      'Cuidado especializado para pele e pelagem',
       'Horário marcado, sem espera',
-      'Segunda a sexta 7h–17h · Sábado 7h–15h',
     ],
-    actionLabel: 'Agendar banho',
+    actionLabel: 'Agendar dermatologista',
   },
   {
     num: '03',
-    name: 'Tosa',
+    name: 'Ortopedista',
     bullets: [
-      'Acabamento cuidadoso e sem pressa',
-      'Horário marcado, sem espera',
-      'Segunda a sexta 7h–17h · Sábado 7h–15h',
+      'Atendimento com agendamento prévio',
+      'Avaliação ortopédica e cuidado com a mobilidade',
+      'Acompanhamento próximo em cada etapa',
     ],
-    actionLabel: 'Agendar tosa',
+    actionLabel: 'Agendar ortopedista',
   },
   {
     num: '04',
-    name: 'Loja',
+    name: 'Oftalmologista',
     bullets: [
-      'O que seu pet precisa no dia a dia',
-      'No mesmo lugar do atendimento',
-      'Tire dúvidas de disponibilidade pelo WhatsApp',
+      'Atendimento com agendamento prévio',
+      'Avaliação e cuidado com a saúde ocular',
+      'Horário reservado com calma no Vale do Capão',
     ],
-    actionLabel: 'Perguntar na loja',
-    externalUrl: WHATSAPP_LOJA_URL,
+    actionLabel: 'Agendar oftalmologista',
   },
 ];
 
@@ -108,7 +107,7 @@ export default function App() {
   const [videoPaused, setVideoPaused] = useState(false);
 
   const [durations, setDurations] = useState<ServiceDurations>(DEFAULT_SERVICE_DURATIONS);
-  const [selectedService, setSelectedService] = useState<ServiceName>('Banho');
+  const [selectedService, setSelectedService] = useState<ServiceName>('Cardiologista');
   const [bookingSource, setBookingSource] = useState<AppointmentSource>('formulario-agendamento');
 
   const [popupOpen, setPopupOpen] = useState(false);
@@ -349,7 +348,8 @@ export default function App() {
               <em className="italic text-[#c9a45c]">verdade.</em>
             </h1>
             <p className="text-base sm:text-lg text-white/90 max-w-xl leading-relaxed mb-8">
-              Cirurgias, banho, tosa e loja, com carinho e perto de você no Vale do Capão.
+              Especialidades com agendamento — Cardiologista, Dermatologista, Ortopedista e
+              Oftalmologista — e castração com carinho perto de você no Vale do Capão.
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5">
@@ -401,6 +401,18 @@ export default function App() {
             >
               WhatsApp {CLINIC_WHATSAPP_DISPLAY}
             </a>
+            <span aria-hidden="true" className="text-[#c9a45c]">
+              ·
+            </span>
+            <a
+              href={CLINIC_INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-[#f6f1e7] hover:text-[#c9a45c] transition-colors font-medium"
+            >
+              <Instagram className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{CLINIC_INSTAGRAM_HANDLE}</span>
+            </a>
           </div>
         </div>
 
@@ -415,9 +427,9 @@ export default function App() {
                 Cuidado que nasce <em className="italic text-[#8a6d2f]">do lugar.</em>
               </h2>
               <p className="text-base text-[#394137] leading-relaxed">
-                No Vale do Capão, o pet faz parte da paisagem: corre na praça, volta com a bolinha na
-                boca e entrega na mão de quem ama. A Clínica Vet do Vale existe para cuidar desse
-                vínculo — com estrutura, calma e tudo explicado para o tutor.
+                Com 16 anos de experiência no mercado, dispomos dos melhores veterinários da Bahia,
+                cada um atuando em sua área e disposto a colaborar com a qualidade do atendimento na
+                Clínica Vet do Vale.
               </p>
               <p className="text-sm text-[#576054] mt-5 leading-relaxed">
                 Atendemos com horário marcado para reduzir a espera e tornar cada visita mais leve
@@ -484,9 +496,9 @@ export default function App() {
                 Com a Vet do Vale
               </h2>
               <p className="text-base text-[#394137] leading-relaxed">
-                Você consulta os horários disponíveis aqui na página ou chama no WhatsApp, conta o
-                que seu pet precisa e chega com tudo combinado. Cirurgia, banho, tosa e loja reunidos
-                no mesmo lugar.
+                Você consulta os horários disponíveis aqui na página ou chama no WhatsApp, escolhe a
+                especialidade que seu pet precisa e chega com tudo combinado. Cardiologista,
+                dermatologista, ortopedista, oftalmologista e castração com horário marcado.
               </p>
             </div>
           </div>
@@ -495,12 +507,12 @@ export default function App() {
         {/* Serviços (#servicos) */}
         <section id="servicos" className="py-20 lg:py-28 bg-[#efe8d8] border-y border-[#dfd6c3]">
           <div className="max-w-[1120px] mx-auto px-6">
-            <div className="max-w-xl mb-12">
+            <div className="max-w-2xl mb-12">
               <p className="text-xs tracking-[0.22em] text-[#8a6d2f] font-semibold">
-                O que fazemos
+                Com agendamento
               </p>
               <h2 className="font-editorial text-4xl sm:text-5xl text-[#1d2b1f] mt-3 leading-[1.08]">
-                Serviços pensados para a rotina do seu pet.
+                Especialidades com <em className="italic text-[#8a6d2f]">horário marcado.</em>
               </h2>
             </div>
 
@@ -516,7 +528,7 @@ export default function App() {
                         {card.num}
                       </span>
                       <span className="text-[#697265] tabular-nums">
-                        {durations[card.name]} min
+                        Com agendamento · {durations[card.name]} min
                       </span>
                     </div>
 
@@ -536,31 +548,55 @@ export default function App() {
                     </ul>
                   </div>
 
-                  {card.externalUrl ? (
-                    <a
-                      href={card.externalUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#8a6d2f] hover:text-[#1d2b1f] transition-colors whitespace-nowrap"
-                    >
-                      <span>{card.actionLabel}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </a>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => jumpToBooking(card.name, 'servico-card')}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#8a6d2f] hover:text-[#1d2b1f] transition-colors cursor-pointer whitespace-nowrap text-left"
-                    >
-                      <span>{card.actionLabel}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() => jumpToBooking(card.name, 'servico-card')}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#8a6d2f] hover:text-[#1d2b1f] transition-colors cursor-pointer whitespace-nowrap text-left"
+                  >
+                    <span>{card.actionLabel}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
                 </article>
               ))}
             </div>
+
+            {/* Observação sobre Castração */}
+            <aside
+              aria-label="Observação sobre castração"
+              className="mt-10 bg-[#1d2b1f] text-[#f6f1e7] border border-[#2c3f2e] p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+            >
+              <div className="lg:col-span-8 space-y-3">
+                <p className="text-xs tracking-[0.22em] text-[#c9a45c] font-semibold">
+                  Observação importante · Castração
+                </p>
+                <h3 className="font-editorial text-3xl sm:text-4xl text-white leading-tight">
+                  🐾 Castrar é um ato de amor e cuidado!❤️
+                </h3>
+                <p className="text-sm sm:text-base text-[#e4ded0] leading-relaxed">
+                  Além de evitar crias indesejadas, a castração contribui para a saúde e o bem-estar
+                  do seu pet, ajudando a prevenir doenças e proporcionando mais qualidade de vida.
+                </p>
+                <p className="font-editorial italic text-xl text-[#c9a45c]">
+                  Cuide de quem te ama incondicionalmente!
+                </p>
+              </div>
+
+              <div className="lg:col-span-4 flex lg:justify-end">
+                <button
+                  type="button"
+                  onClick={() => jumpToBooking('Castração', 'servico-card')}
+                  className="inline-flex items-center justify-center gap-2 bg-[#25d366] text-[#062b16] font-bold text-sm px-7 py-4 rounded-full hover:bg-[#1ebe5b] transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <span>Agendar castração</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </aside>
           </div>
         </section>
+
+        {/* Lojinha — Carrossel com 10 itens */}
+        <ShopCarousel />
 
         {/* Galeria com Carrossel e Miniaturas */}
         <GalleryCarousel />
@@ -625,8 +661,8 @@ export default function App() {
                     <ChevronDown className="w-4 h-4 text-[#8a6d2f] shrink-0 transition-transform group-open:rotate-180" />
                   </summary>
                   <p className="mt-3 text-sm text-[#495246] leading-relaxed">
-                    Realizamos cirurgias, banho, tosa e contamos com loja pet no mesmo espaço no Vale
-                    do Capão.
+                    Oferecemos atendimento com agendamento nas especialidades de Cardiologista,
+                    Dermatologista, Ortopedista e Oftalmologista, além de Castração no Vale do Capão.
                   </p>
                 </details>
               </div>
@@ -678,7 +714,7 @@ export default function App() {
               <p className="text-sm text-[#d9d2c2] mt-2 leading-relaxed">
                 Vale do Capão, Bahia
                 <br />
-                Cirurgias, banho, tosa e loja
+                Especialidades com agendamento e castração
               </p>
             </div>
 
@@ -692,7 +728,7 @@ export default function App() {
             </div>
 
             <div>
-              <h3 className="font-editorial text-2xl text-white">Contato</h3>
+              <h3 className="font-editorial text-2xl text-white">Contato e Redes</h3>
               <p className="text-sm mt-2">
                 <a
                   href={WHATSAPP_MAIN_URL}
@@ -701,6 +737,17 @@ export default function App() {
                   className="text-[#c9a45c] hover:underline font-medium tabular-nums"
                 >
                   WhatsApp {CLINIC_WHATSAPP_DISPLAY}
+                </a>
+              </p>
+              <p className="text-sm mt-2">
+                <a
+                  href={CLINIC_INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[#d9d2c2] hover:text-[#c9a45c] transition-colors"
+                >
+                  <Instagram className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Instagram {CLINIC_INSTAGRAM_HANDLE}</span>
                 </a>
               </p>
               <button

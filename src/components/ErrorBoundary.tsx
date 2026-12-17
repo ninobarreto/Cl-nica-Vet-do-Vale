@@ -33,7 +33,7 @@ export class ErrorBoundary extends React.Component<
             <h1 className="font-editorial text-3xl text-[#1d2b1f] mb-3">Clínica Vet do Vale</h1>
             <p className="text-sm text-[#4a5247] mb-6 leading-relaxed">
               Não foi possível concluir esta operação agora. Você pode recarregar a página ou falar
-              diretamente pelo WhatsApp (71) 9 9212-9125.
+              diretamente pelo WhatsApp (75) 9 8243-1926.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
               <button
@@ -44,7 +44,7 @@ export class ErrorBoundary extends React.Component<
                 Recarregar página
               </button>
               <a
-                href="https://wa.me/5571992129125"
+                href="https://wa.me/5575982431926"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-5 py-2.5 bg-[#25d366] text-[#062b16] text-sm font-semibold hover:bg-[#1ebe5b] transition-colors"

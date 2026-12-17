@@ -178,7 +178,7 @@ export function BookingSection({
       setConfirmed({ appointmentId: result.appointmentId, payload: validated });
     } catch {
       setFormError(
-        'Não foi possível concluir o agendamento agora. Você pode tentar novamente ou chamar no WhatsApp (71) 9 9212-9125.'
+        'Não foi possível concluir o agendamento agora. Você pode tentar novamente ou chamar no WhatsApp (75) 9 8243-1926.'
       );
     } finally {
       setSubmitting(false);
@@ -231,10 +231,9 @@ export function BookingSection({
               <div className="flex items-start gap-3">
                 <Calendar className="w-4 h-4 text-[#8a6d2f] mt-0.5 shrink-0" />
                 <div>
-                  <p className="font-semibold text-[#1d2b1f]">Duração prevista por serviço</p>
+                  <p className="font-semibold text-[#1d2b1f]">Duração prevista por atendimento</p>
                   <p className="text-[#4a5247] mt-0.5 tabular-nums">
-                    Cirurgias {durations.Cirurgias} min · Banho {durations.Banho} min · Tosa{' '}
-                    {durations.Tosa} min · Loja {durations.Loja} min
+                    {SERVICES.map((svc) => `${svc} ${durations[svc]} min`).join(' · ')}
                   </p>
                 </div>
               </div>
@@ -355,7 +354,7 @@ export function BookingSection({
                       autoComplete="tel"
                       value={whatsapp}
                       onChange={(e) => setWhatsapp(formatPhoneMask(e.target.value))}
-                      placeholder="(71) 9 9212-9125"
+                      placeholder="(75) 9 8243-1926"
                       className="w-full px-3.5 py-3 border border-[#c9c0a8] bg-white text-sm text-[#1f261d] tabular-nums focus:border-[#1d2b1f]"
                     />
                   </div>

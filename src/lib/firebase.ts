@@ -148,16 +148,19 @@ export async function fetchServiceDurations(): Promise<ServiceDurations> {
     if (!snap.exists()) {
       return { ...DEFAULT_SERVICE_DURATIONS };
     }
-    const data = snap.data() as Partial<ServiceDurations>;
-    const pick = (key: ServiceName) =>
-      typeof data[key] === 'number' && VALID_DURATIONS.includes(data[key]!)
-        ? data[key]!
-        : DEFAULT_SERVICE_DURATIONS[key];
+    const data = snap.data() as Record<string, unknown>;
+    const pick = (firestoreKey: string, serviceKey: ServiceName) => {
+      const val = data[firestoreKey];
+      return typeof val === 'number' && VALID_DURATIONS.includes(val)
+        ? val
+        : DEFAULT_SERVICE_DURATIONS[serviceKey];
+    };
     return {
-      Cirurgias: pick('Cirurgias'),
-      Banho: pick('Banho'),
-      Tosa: pick('Tosa'),
-      Loja: pick('Loja'),
+      Cardiologista: pick('Cardiologista', 'Cardiologista'),
+      Dermatologista: pick('Dermatologista', 'Dermatologista'),
+      Ortopedista: pick('Ortopedista', 'Ortopedista'),
+      Oftalmologista: pick('Oftalmologista', 'Oftalmologista'),
+      Castração: pick('Castracao', 'Castração'),
     };
   } catch (error) {
     // Non-fatal fallback for public page load if doc does not exist yet
@@ -174,10 +177,11 @@ export async function saveServiceDurations(durations: ServiceDurations): Promise
   const path = 'clinic_settings/durations';
   try {
     await setDoc(doc(db, 'clinic_settings', 'durations'), {
-      Cirurgias: durations.Cirurgias,
-      Banho: durations.Banho,
-      Tosa: durations.Tosa,
-      Loja: durations.Loja,
+      Cardiologista: durations.Cardiologista,
+      Dermatologista: durations.Dermatologista,
+      Ortopedista: durations.Ortopedista,
+      Oftalmologista: durations.Oftalmologista,
+      Castracao: durations.Castração,
       updatedAt: serverTimestamp(),
       updatedBy: uid,
     });

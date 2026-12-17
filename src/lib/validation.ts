@@ -1,4 +1,9 @@
-export type ServiceName = 'Cirurgias' | 'Banho' | 'Tosa' | 'Loja';
+export type ServiceName =
+  | 'Cardiologista'
+  | 'Dermatologista'
+  | 'Ortopedista'
+  | 'Oftalmologista'
+  | 'Castração';
 export type LeadServiceInterest = 'Geral' | ServiceName;
 export type AppointmentSource = 'formulario-agendamento' | 'servico-card' | 'hero-agendar';
 export type LeadSource = 'popup-contato' | 'whatsapp-flutuante' | 'hero-cta' | 'loja-card';
@@ -7,28 +12,39 @@ export type LeadStatus = 'novo' | 'em_atendimento' | 'convertido' | 'arquivado';
 
 export type ServiceDurations = Record<ServiceName, number>;
 
-export const CLINIC_WHATSAPP_DIGITS = '5571992129125';
-export const CLINIC_WHATSAPP_DISPLAY = '71 9 9212-9125';
+export const CLINIC_WHATSAPP_DIGITS = '5575982431926';
+export const CLINIC_WHATSAPP_DISPLAY = '75 9 8243-1926';
+export const CLINIC_INSTAGRAM_URL = 'https://www.instagram.com/clinica.vetdovale/';
+export const CLINIC_INSTAGRAM_HANDLE = '@clinica.vetdovale';
 export const LGPD_CONSENT_VERSION = '2026-12-v1';
 export const LGPD_APPOINTMENT_PURPOSE =
   'Registrar agendamento veterinário e confirmar horário pelo WhatsApp da Clínica Vet do Vale.';
 export const LGPD_LEAD_PURPOSE =
   'Responder dúvidas e iniciar atendimento pelo WhatsApp da Clínica Vet do Vale.';
 
-export const SERVICES: readonly ServiceName[] = ['Cirurgias', 'Banho', 'Tosa', 'Loja'] as const;
+export const SERVICES: readonly ServiceName[] = [
+  'Cardiologista',
+  'Dermatologista',
+  'Ortopedista',
+  'Oftalmologista',
+  'Castração',
+] as const;
+
 export const LEAD_INTERESTS: readonly LeadServiceInterest[] = [
   'Geral',
-  'Cirurgias',
-  'Banho',
-  'Tosa',
-  'Loja',
+  'Cardiologista',
+  'Dermatologista',
+  'Ortopedista',
+  'Oftalmologista',
+  'Castração',
 ] as const;
 
 export const DEFAULT_SERVICE_DURATIONS: ServiceDurations = {
-  Cirurgias: 120,
-  Banho: 60,
-  Tosa: 60,
-  Loja: 30,
+  Cardiologista: 60,
+  Dermatologista: 60,
+  Ortopedista: 60,
+  Oftalmologista: 60,
+  Castração: 120,
 };
 
 export const VALID_DURATIONS: readonly number[] = [30, 60, 90, 120, 150, 180, 210, 240] as const;
@@ -239,7 +255,7 @@ export function validateBookingInput(
   if (!whatsapp) {
     return {
       ok: false,
-      error: 'Informe um número de WhatsApp válido com DDD (ex.: 71 9 9212-9125).',
+      error: 'Informe um número de WhatsApp válido com DDD (ex.: 75 9 8243-1926).',
     };
   }
 
@@ -354,7 +370,7 @@ export function validateLeadInput(raw: Record<string, unknown>): ValidationResul
   if (!whatsapp) {
     return {
       ok: false,
-      error: 'Informe um número de WhatsApp válido com DDD (ex.: 71 9 9212-9125).',
+      error: 'Informe um número de WhatsApp válido com DDD (ex.: 75 9 8243-1926).',
     };
   }
 

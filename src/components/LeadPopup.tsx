@@ -83,7 +83,7 @@ export function LeadPopup({ open, onClose, onOpenPrivacy }: LeadPopupProps) {
       setSavedPayload(validated);
     } catch {
       setErrorMsg(
-        'Não foi possível registrar seu contato agora. Você pode falar diretamente pelo WhatsApp (71) 9 9212-9125.'
+        'Não foi possível registrar seu contato agora. Você pode falar diretamente pelo WhatsApp (75) 9 8243-1926.'
       );
     } finally {
       setSubmitting(false);
@@ -209,7 +209,7 @@ export function LeadPopup({ open, onClose, onOpenPrivacy }: LeadPopupProps) {
                     autoComplete="tel"
                     value={whatsapp}
                     onChange={(e) => setWhatsapp(formatPhoneMask(e.target.value))}
-                    placeholder="(71) 9 9999-9999"
+                    placeholder="(75) 9 8243-1926"
                     className="w-full px-3.5 py-2.5 border border-[#c9c0a8] bg-white text-sm text-[#1f261d] tabular-nums focus:border-[#1d2b1f]"
                   />
                 </div>

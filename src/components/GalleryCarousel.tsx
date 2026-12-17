@@ -14,9 +14,19 @@ const SLIDES: readonly GallerySlide[] = [
     caption: 'Movimento e bem-estar ao ar livre no Vale do Capão.',
   },
   {
+    src: '/src/assets/images/galeria_gato_varanda_1797519151076.jpg',
+    alt: 'Gato amarelo descansando em varanda de madeira com vista para as montanhas do vale',
+    caption: 'Tranquilidade felina com vista para as montanhas do Vale do Capão.',
+  },
+  {
     src: '/imagens/hero.jpg',
     alt: 'Tutora e labrador na praça com vista das montanhas do Vale do Capão',
     caption: 'Cuidado próximo de quem faz parte da rotina do vale.',
+  },
+  {
+    src: '/src/assets/images/galeria_gato_colo_1797519152431.jpg',
+    alt: 'Tutora sorrindo com gata tricolor no colo em jardim florido no vale',
+    caption: 'Vínculo e carinho no cuidado diário com os felinos.',
   },
   {
     src: '/imagens/beneficios.jpg',
@@ -24,9 +34,19 @@ const SLIDES: readonly GallerySlide[] = [
     caption: 'Atendimento com calma para manter o ritmo de quem você ama.',
   },
   {
+    src: '/src/assets/images/galeria_gato_gramado_1797519154474.jpg',
+    alt: 'Gato cinza e branco atento no gramado cercado por flores e montanhas',
+    caption: 'Saúde em dia para explorar o jardim com segurança.',
+  },
+  {
     src: '/imagens/detalhe.jpg',
     alt: 'Tutora recebendo a bolinha da boca do labrador com carinho',
     caption: 'Atenção aos detalhes em cada visita à clínica.',
+  },
+  {
+    src: '/src/assets/images/galeria_gato_cuidado_1797519155144.jpg',
+    alt: 'Gato creme tranquilo recebendo carinho durante atendimento em sala iluminada',
+    caption: 'Manejo acolhedor e sem pressa também para os gatos.',
   },
 ];
 
@@ -103,7 +123,7 @@ export function GalleryCarousel() {
         </figure>
 
         <div
-          className="grid grid-cols-4 gap-3 sm:gap-4 mt-4 max-w-xl mx-auto"
+          className="grid grid-cols-4 sm:grid-cols-8 gap-2.5 sm:gap-3 mt-4"
           role="tablist"
           aria-label="Miniaturas da galeria"
         >

@@ -45,10 +45,11 @@ function parseDurationsFromBody(raw: unknown): ServiceDurations {
     return VALID_DURATIONS.includes(val) ? val : DEFAULT_SERVICE_DURATIONS[key];
   };
   return {
-    Cirurgias: pick('Cirurgias'),
-    Banho: pick('Banho'),
-    Tosa: pick('Tosa'),
-    Loja: pick('Loja'),
+    Cardiologista: pick('Cardiologista'),
+    Dermatologista: pick('Dermatologista'),
+    Ortopedista: pick('Ortopedista'),
+    Oftalmologista: pick('Oftalmologista'),
+    Castração: pick('Castração'),
   };
 }
 
